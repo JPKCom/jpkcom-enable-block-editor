@@ -1,4 +1,21 @@
-<p>Enables the Block Editor for Admin (User ID:1).</p>
+<p>Blockstudio versions before 7.0 have a code editor for blocks in the
+WordPress admin area. This plugin opens it for the main administrator
+(user ID 1): the filter <code>blockstudio/settings/users/ids</code>
+replaces the list of user IDs in the Blockstudio settings. Roles allowed
+there under <code>users/roles</code> are a separate setting and are not
+affected.</p>
+<p><strong>With Blockstudio 7.0 or newer this plugin has no visible
+effect.</strong> Blockstudio removed the code editor in 7.0.0. The
+filter still exists there, but nothing in Blockstudio 7.7.15 uses its
+result.</p>
+<ul>
+<li><strong>Blockstudio before 7.0:</strong> keep the plugin. It decides
+who may open the code editor.</li>
+<li><strong>Blockstudio 7.0 or newer:</strong> you can deactivate and
+delete the plugin. Before you do, check that another JPKCom plugin stays
+active on the site if one is installed: an active JPKCom plugin also
+provides the updates for inactive ones.</li>
+</ul>
 <p>For more details visit:
 https://blockstudio.dev/documentation/settings/#users</p>
 <h3 id="documentation">Documentation</h3>

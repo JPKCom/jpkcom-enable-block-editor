@@ -2,8 +2,8 @@
 
 **Plugin Name:** JPKCom Enable Block Editor  
 **Plugin URI:** https://github.com/JPKCom/jpkcom-enable-block-editor  
-**Description:** Enables the Block Editor for Admin (User ID:1).  
-**Version:** 2.0.12  
+**Description:** Opens the code editor of Blockstudio before 7.0 for the main administrator (user ID 1). No effect with Blockstudio 7.0 or newer.  
+**Version:** 2.0.13  
 **Author:** Jean Pierre Kolb <jpk@jpkc.com>  
 **Author URI:** https://www.jpkc.com  
 **Contributors:** JPKCom  
@@ -12,17 +12,22 @@
 **Requires at least:** 6.9  
 **Tested up to:** 7.2  
 **Requires PHP:** 8.3  
-**Stable tag:** 2.0.12  
+**Stable tag:** 2.0.13  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Update URI:** https://github.com/JPKCom/jpkcom-enable-block-editor
 
-Enables the Block Editor for Admin (User ID:1).
+Opens the code editor of Blockstudio before 7.0 for the main administrator (user ID 1). No effect with Blockstudio 7.0 or newer.
 
 
 ## Description
 
-Enables the Block Editor for Admin (User ID:1).
+Blockstudio versions before 7.0 have a code editor for blocks in the WordPress admin area. This plugin opens it for the main administrator (user ID 1): the filter `blockstudio/settings/users/ids` replaces the list of user IDs in the Blockstudio settings. Roles allowed there under `users/roles` are a separate setting and are not affected.
+
+**With Blockstudio 7.0 or newer this plugin has no visible effect.** Blockstudio removed the code editor in 7.0.0. The filter still exists there, but nothing in Blockstudio 7.7.15 uses its result.
+
+- **Blockstudio before 7.0:** keep the plugin. It decides who may open the code editor.
+- **Blockstudio 7.0 or newer:** you can deactivate and delete the plugin. Before you do, check that another JPKCom plugin stays active on the site if one is installed: an active JPKCom plugin also provides the updates for inactive ones.
 
 For more details visit: https://blockstudio.dev/documentation/settings/#users
 
@@ -42,6 +47,12 @@ For more details visit: https://blockstudio.dev/documentation/settings/#users
 
 
 ## Changelog
+
+### 2.0.13
+* Docs: the plugin only has an effect with Blockstudio before 7.0, because Blockstudio removed its code editor in 7.0.0. The README and the description in the plugin list now say so. Apart from the updater, the code is unchanged
+* Fixed: every JPKCom plugin looked up the address of the update server on every page view. That normally takes milliseconds, but while the name service (DNS) of the server did not answer, each plugin delayed every page by up to ten seconds. The lookup now only happens when updates are actually requested (updater 1.5.2)
+* Fixed: after a failed request to the update server, "View details" and a clicked update of a JPKCom plugin were refused for up to an hour with a message about a failed security verification, and `wp plugin update <plugin>` answered "already updated". All three now ask the server again, and say that the update information is not available if that is the reason; `wp plugin update <plugin>` then ends with an error (exit code 1) instead of success. The checksum check of every package is unchanged
+* Added: "Check again" on the Updates screen now also asks for new versions of the JPKCom plugins. Until now a new release could take up to 30 hours to appear there
 
 ### 2.0.12
 * Fixed: a JPKCom plugin installed as a Git worktree or submodule, where `.git` is a file rather than a folder, is now recognised as a version-control checkout and is no longer offered the release package, which would have replaced the working tree. WordPress 7.2's own automatic updater checks the same way (updater 1.5.1)
