@@ -2,7 +2,7 @@
 
 **Plugin Name:** JPKCom Enable Block Editor  
 **Plugin URI:** https://github.com/JPKCom/jpkcom-enable-block-editor  
-**Description:** Enables the Block Editor for Admin (User ID:1).  
+**Description:** Opens the code editor of Blockstudio before 7.0 for the main administrator (user ID 1). No effect with Blockstudio 7.0 or newer.  
 **Version:** 2.0.12  
 **Author:** Jean Pierre Kolb <jpk@jpkc.com>  
 **Author URI:** https://www.jpkc.com  
@@ -17,12 +17,17 @@
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Update URI:** https://github.com/JPKCom/jpkcom-enable-block-editor
 
-Enables the Block Editor for Admin (User ID:1).
+Opens the code editor of Blockstudio before 7.0 for the main administrator (user ID 1). No effect with Blockstudio 7.0 or newer.
 
 
 ## Description
 
-Enables the Block Editor for Admin (User ID:1).
+Blockstudio versions before 7.0 have a code editor for blocks in the WordPress admin area. This plugin opens it for the main administrator (user ID 1): the filter `blockstudio/settings/users/ids` replaces the list of user IDs in the Blockstudio settings. Roles allowed there under `users/roles` are a separate setting and are not affected.
+
+**With Blockstudio 7.0 or newer this plugin has no visible effect.** Blockstudio removed the code editor in 7.0.0. The filter still exists there, but nothing in Blockstudio 7.7.15 uses its result.
+
+- **Blockstudio before 7.0:** keep the plugin. It decides who may open the code editor.
+- **Blockstudio 7.0 or newer:** you can deactivate and delete the plugin. Before you do, check that another JPKCom plugin stays active on the site if one is installed: an active JPKCom plugin also provides the updates for inactive ones.
 
 For more details visit: https://blockstudio.dev/documentation/settings/#users
 
@@ -42,6 +47,9 @@ For more details visit: https://blockstudio.dev/documentation/settings/#users
 
 
 ## Changelog
+
+### 2.0.13 (unreleased)
+* Docs: the plugin only has an effect with Blockstudio before 7.0, because Blockstudio removed its code editor in 7.0.0. The README and the description in the plugin list now say so. No change to the code
 
 ### 2.0.12
 * Fixed: a JPKCom plugin installed as a Git worktree or submodule, where `.git` is a file rather than a folder, is now recognised as a version-control checkout and is no longer offered the release package, which would have replaced the working tree. WordPress 7.2's own automatic updater checks the same way (updater 1.5.1)

@@ -2,7 +2,7 @@
 /*
 Plugin Name: JPKCom Enable Block Editor
 Plugin URI: https://github.com/JPKCom/jpkcom-enable-block-editor
-Description: Enables the Block Editor for Admin (User ID:1).
+Description: Opens the code editor of Blockstudio before 7.0 for the main administrator (user ID 1). No effect with Blockstudio 7.0 or newer.
 Version: 2.0.12
 Author: Jean Pierre Kolb <jpk@jpkc.com>
 Author URI: https://www.jpkc.com
@@ -61,11 +61,14 @@ add_action( 'init', static function (): void {
 }, 5 );
 
 /**
- * Restrict Blockstudio's block editor to the main administrator (user ID 1).
+ * Open Blockstudio's code editor for the main administrator (user ID 1).
+ *
+ * Only has an effect with Blockstudio before 7.0: version 7.0.0 removed the code
+ * editor. The filter is still applied there, but nothing uses its result.
  *
  * @since 1.0.0
  *
- * @return int[] User IDs allowed to use the Blockstudio editor.
+ * @return int[] User IDs allowed to use the Blockstudio code editor.
  */
 add_filter( 'blockstudio/settings/users/ids', static function (): array {
   return [1];

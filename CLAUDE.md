@@ -2,7 +2,11 @@
 
 ## Plugin Overview
 
-Restricts the Blockstudio block editor to the main administrator (user ID 1) by filtering `blockstudio/settings/users/ids` to `[1]`.
+Opens the code editor of Blockstudio **before 7.0** for the main administrator (user ID 1), by filtering `blockstudio/settings/users/ids` to `[1]`. Blockstudio's `users/roles` setting is not touched and also grants access.
+
+> **No effect with Blockstudio 7.0 or newer.** Blockstudio 7.0.0 removed the code editor (its readme.txt: "Deprecation: Code Editor removed"). In 7.7.15 the filter still changes `Admin::is_allowed()` (`includes/classes/admin.php:252`; measured: true for user 1, false for other users), but the result only goes into `allowEditor`/`canEdit` (`admin.php:532-533`), which no shipped script reads, and into a `$permission` variable in `rest.php:153` that no route uses.
+>
+> **Decision (2026-12-22):** the plugin is not retired in code, because sites still on Blockstudio 6 need it. Archiving the repository is the owner's step.
 
 - **Text Domain:** `jpkcom-enable-block-editor` (no header declared, defaults to slug; only used by the shared updater)
 - **Requires Plugins:** `blockstudio`
@@ -28,7 +32,7 @@ Main file (jpkcom-enable-block-editor.php)
 
 | Hook | Type | Effect |
 |------|------|--------|
-| `blockstudio/settings/users/ids` | filter | Returns `[1]` — only user ID 1 may use the Blockstudio editor |
+| `blockstudio/settings/users/ids` | filter | Returns `[1]` — only user ID 1 may use the Blockstudio code editor (before 7.0) |
 
 ---
 
@@ -89,7 +93,7 @@ Triggered by **pushing a `v*` tag**; the workflow creates the GitHub release aut
 ## Security Checklist
 
 - `declare(strict_types=1)` in every PHP file
-- Editor access limited to user ID 1 via the Blockstudio filter
+- The list of allowed user IDs is reduced to user ID 1 via the Blockstudio filter
 - Updater: SHA256 verification + URL validation (audited separately)
 
 ---
