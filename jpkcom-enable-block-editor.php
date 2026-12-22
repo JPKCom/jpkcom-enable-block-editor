@@ -3,7 +3,7 @@
 Plugin Name: JPKCom Enable Block Editor
 Plugin URI: https://github.com/JPKCom/jpkcom-enable-block-editor
 Description: Opens the code editor of Blockstudio before 7.0 for the main administrator (user ID 1). No effect with Blockstudio 7.0 or newer.
-Version: 2.0.12
+Version: 2.0.13
 Author: Jean Pierre Kolb <jpk@jpkc.com>
 Author URI: https://www.jpkc.com
 Contributors: JPKCom
@@ -12,7 +12,7 @@ Requires Plugins: blockstudio
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 2.0.12
+Stable tag: 2.0.13
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Update URI: https://github.com/JPKCom/jpkcom-enable-block-editor
@@ -31,7 +31,7 @@ if ( ! defined( constant_name: 'WPINC' ) ) {
  * @since 2.0.3
  */
 if ( ! defined( 'JPKCOM_ENABLE_BLOCK_EDITOR_VERSION' ) ) {
-    define( 'JPKCOM_ENABLE_BLOCK_EDITOR_VERSION', '2.0.12' );
+    define( 'JPKCOM_ENABLE_BLOCK_EDITOR_VERSION', '2.0.13' );
 }
 
 
